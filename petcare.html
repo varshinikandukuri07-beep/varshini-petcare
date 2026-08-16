@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Care | Varshini Clinic</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #ffb703;
+            --dark-color: #1d3557;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Clean Banner Header - Image Uncut */
+        .pet-care-header {
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .pet-banner-wrapper {
+            width: 100%;
+            max-height: 520px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eef2f5;
+        }
+
+        .pet-banner-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .pet-banner-title {
+            text-align: center;
+            padding: 30px 20px 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .pet-banner-title h1 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .pet-banner-title p {
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.1rem;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.05rem;
+        }
+
+        /* Care Cards Grid Layout */
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .care-card {
+            background: var(--white);
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .care-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .care-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e0f2fe;
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .care-card h3 {
+            font-size: 1.35rem;
+            color: var(--dark-color);
+            margin-bottom: 12px;
+        }
+
+        .care-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* NEW SECTION 1: Do's and Don'ts */
+        .dos-donts-section {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+        }
+
+        .dos-donts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        .dos-box, .donts-box {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .dos-box {
+            background-color: #eefbf2;
+            border-left: 5px solid #2ec4b6;
+        }
+
+        .donts-box {
+            background-color: #fdf2f2;
+            border-left: 5px solid #e63946;
+        }
+
+        .dos-box h3 {
+            color: #2ec4b6;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .donts-box h3 {
+            color: #e63946;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dos-donts-grid ul {
+            list-style: none;
+        }
+
+        .dos-donts-grid ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #444;
+        }
+
+        /* NEW SECTION 2: FAQs Accordion */
+        .faq-section {
+            margin-bottom: 60px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-item h4 {
+            color: var(--dark-color);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item h4 i {
+            color: var(--primary-color);
+        }
+
+        .faq-item p {
+            color: #666;
+            font-size: 0.98rem;
+            padding-left: 28px;
+        }
+
+        /* Emergency Box */
+        .emergency-box {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .emergency-text {
+            text-align: left;
+        }
+
+        .emergency-text h3 {
+            color: #856404;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .emergency-text p {
+            color: #856404;
+        }
+
+        .emergency-btn {
+            background-color: #e63946;
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Call to Action Box */
+        .cta-box {
+            background: linear-gradient(135deg, var(--dark-color), #0f4c81);
+            color: var(--white);
+            border-radius: 15px;
+            padding: 45px 30px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .cta-box h2 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .cta-box p {
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .cta-box .btn {
+            background-color: var(--accent-color);
+            color: var(--dark-color) !important;
+            font-size: 1.05rem;
+            padding: 12px 30px;
+        }
+
+        .cta-box .btn:hover {
+            background-color: #ffa000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        /* Mobile View Adjustment */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .pet-banner-title h1 {
+                font-size: 1.8rem;
+            }
+            .pet-banner-title p {
+                font-size: 1rem;
+            }
+            .care-grid, .dos-donts-grid {
+                grid-template-columns: 1fr;
+            }
+            .emergency-box {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .emergency-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar Section -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i> VARSHINI CLINIC
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="pet-care.html" class="active">Pet Care</a></li>
+                <li><a href="happypets.html">happypets</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html" class="btn">Appointment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Top Full Image & Title Section (Uncut Image) -->
+    <section class="pet-care-header">
+        <div class="pet-banner-wrapper">
+            <img src="images/pet-care-main.jpg" alt="Pet Care Main Banner">
+        </div>
+        <div class="pet-banner-title">
+            <h1>Complete Pet Care Guide</h1>
+            <p>Simple and expert tips to keep your beloved pet healthy, happy, and active throughout their life.</p>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Essential Pet Care Routine</h2>
+            <p>Follow these essential healthcare steps for your pet's overall well-being</p>
+        </div>
+
+        <!-- Care Tips 2x2 Grid -->
+        <div class="care-grid">
+
+            <div class="care-card">
+                <div class="care-icon">
+                    <i class="fa-solid fa-bowl-food"></i>
+                </div>
+                <h3>Healthy Nutrition</h3>
+                <p>Provide balanced, age-appropriate food and fresh drinking water daily for optimal health and strong immunity.</p>
+            </div>
+
+            <div class="care-card">
+                <div class="care-icon">
+                    <i class="fa-solid fa-syringe"></i>
+                </div>
+                <h3>Regular Vaccination</h3>
+                <p>Keep immunizations up-to-date to prevent dangerous rabies, infections, and viral diseases.</p>
+            </div>
+
+            <div class="care-card">
+                <div class="care-icon">
+                    <i class="fa-solid fa-soap"></i>
+                </div>
+                <h3>Grooming & Hygiene</h3>
+                <p>Regular bathing, coat brushing, and ear cleaning keep infections, ticks, and skin parasites away.</p>
+            </div>
+
+            <div class="care-card">
+                <div class="care-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3>Routine Checkups</h3>
+                <p>Schedule visits every 6 months to detect early health issues, monitor weight, and ensure continuous wellness.</p>
+            </div>
+
+        </div>
+
+        <!-- NEW SECTION: Do's and Don'ts -->
+        <div class="dos-donts-section">
+            <div class="section-title" style="margin-bottom: 10px;">
+                <h2>Daily Pet Care Do's & Don'ts</h2>
+                <p>Quick rules every pet parent should follow</p>
+            </div>
+            <div class="dos-donts-grid">
+                <div class="dos-box">
+                    <h3><i class="fa-solid fa-circle-check"></i> DO's</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check" style="color:#2ec4b6;"></i> Clean water bowls daily with fresh water.</li>
+                        <li><i class="fa-solid fa-check" style="color:#2ec4b6;"></i> Keep pet toys clean and safe from choking risks.</li>
+                        <li><i class="fa-solid fa-check" style="color:#2ec4b6;"></i> Walk your dog daily for physical fitness.</li>
+                    </ul>
+                </div>
+                <div class="donts-box">
+                    <h3><i class="fa-solid fa-circle-xmark"></i> DON'Ts</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-xmark" style="color:#e63946;"></i> Never feed chocolate, onions, or grapes to dogs.</li>
+                        <li><i class="fa-solid fa-xmark" style="color:#e63946;"></i> Avoid skipping annual health vaccinations.</li>
+                        <li><i class="fa-solid fa-xmark" style="color:#e63946;"></i> Don't leave pets in parked vehicles unattended.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Banner Box -->
+        <div class="emergency-box">
+            <div class="emergency-text">
+                <h3><i class="fa-solid fa-kit-medical"></i> Need Immediate Emergency Medical Care?</h3>
+                <p>Our veterinary doctors are available for urgent pet consultations.</p>
+            </div>
+            <a href="contact.html" class="emergency-btn"><i class="fa-solid fa-phone"></i> Call Emergency</a>
+        </div>
+
+        <!-- NEW SECTION: Frequently Asked Questions (FAQ) -->
+        <div class="faq-section">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common doubts answered by our veterinary experts</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fa-solid fa-circle-question"></i> How often should I vaccinate my dog?</h4>
+                <p>Puppies need core vaccinations starting at 6-8 weeks. Adult dogs require regular booster shots once every 1 to 3 years depending on the vaccine type.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4><i class="fa-solid fa-circle-question"></i> What food is safe for my pet?</h4>
+                <p>Commercial high-quality pet food, boiled chicken, rice, and fresh vegetables like carrots are great choices. Always avoid cooked bones and sugar.</p>
+            </div>
+        </div>
+
+        <!-- Consultation Banner Box -->
+        <div class="cta-box">
+            <h2>Need Personalized Advice for Your Pet?</h2>
+            <p>Consult our veterinary specialists today for custom diet and care plans.</p>
+            <a href="contact.html" class="btn">Book Consultation</a>
+        </div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p><strong>VARSHINI CLINIC</strong> - DOG CARE & VETERINARY</p>
+        <p><small>Compassionate, reliable and affordable care for your beloved companions.</small></p>
+        <p style="margin-top: 10px;"><small>&copy; 2026 Varshini Clinic Dog Care & Veterinary. All Rights Reserved.</small></p>
+    </footer>
+
+</body>
+</html>

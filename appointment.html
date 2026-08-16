@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Varshini Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --dark-color: #1d3557;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; }
+
+        /* Navbar */
+        header { background-color: var(--white); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark-color); font-weight: 600; }
+        .nav-links a.active { color: var(--primary-color); }
+        .btn { background-color: var(--primary-color); color: var(--white) !important; padding: 10px 22px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+
+        /* Banner */
+        .page-header { background: linear-gradient(135deg, var(--dark-color), #0f4c81); color: var(--white); text-align: center; padding: 40px 20px; }
+        
+        /* Layout Grid */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .appointment-wrapper { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; }
+
+        /* Form */
+        .appointment-box { background-color: var(--white); padding: 30px; border-radius: 15px; box-shadow: var(--shadow); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .full-width { grid-column: span 2; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        
+        /* Map */
+        .map-section { background-color: var(--white); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); min-height: 400px; }
+        .map-section iframe { width: 100%; height: 100%; border: 0; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .appointment-wrapper { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo"><i class="fa-solid fa-paw"></i> VARSHINI CLINIC</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="petcare.html"> Pet Care</a></li>
+                <li><a href="happypets.html">happypets</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="appointment.html" class="btn">Book Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Book an Appointment</h1>
+        <p>Visit our clinic or book a home service. View our location on the map.</p>
+    </div>
+
+    <div class="container">
+        <div class="appointment-wrapper">
+            
+            <!-- Appointment Form -->
+            <div class="appointment-box">
+                <form onsubmit="event.preventDefault(); alert('Appointment requested successfully!');">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Select Visit Type</label>
+                            <div style="display:flex; gap:10px;">
+                                <label><input type="radio" name="v" checked> Clinic Visit</label>
+                                <label><input type="radio" name="v"> Home Visit</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner Name</label>
+                            <input type="text" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="Mobile" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pet Name & Type</label>
+                            <input type="text" placeholder="e.g. Bruno (Dog)">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Additional Notes / Address</label>
+                            <textarea rows="3" placeholder="Symptoms or Address for Home Visit"></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="btn" style="width:100%">Confirm Appointment</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Google Map -->
+            <div class="map-section">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15383.843657743916!2d77.9400!3d15.4800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDI4JzgwLjAiTiA3N8KwNTYnMjQuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
